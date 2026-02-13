@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Her</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #000;
+        }
+        
+        p {
+            font-size: 8px;
+            line-height: 8px;
+            text-align: justify;
+            
+            /* Properties from your screenshot */
+            -webkit-background-size: cover;
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            
+            /* Updated image path */
+            background: url('yans.jpg') no-repeat center/cover;
+            background-attachment: fixed;
+            
+            -webkit-background-clip: text;
+            background-clip: text;
+            
+            /* Using rgba for compatibility, same values as screenshot */
+            -webkit-text-fill-color: rgba(225, 225, 255, 0);
+            
+            /* Ensuring the p tag fills the space */
+            margin: 0;
+            width: 100%;
+            min-height: 100vh;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <p id="portrait"></p>
+
+    <script>
+        // The text content provided
+        const text = `I’m all alone in my room writing this letter for you… And suddenly, she’s all I think about—every second, minute, and hour. She’s the one on my mind before I fall asleep and the first person I think of when I wake up. There’s something about her that reignites the spark I lost 7 years ago. She inspires me in everything about the universe. I really want to get to know her. She’s the reason I’ve started loving myself more and letting go of all my bad habits. She’s the only one I can picture in my future. My heart aches at the thought that she might never be mine someday. But I trust the universe and the Lord that whatever happens in my life will happen for a reason. She inspires me in so many ways. In this chaotic and exhausting world, she’s the only one who keeps me strong and motivates me to give 100% in my academics and in facing this harsh world. It’s crazy that I always pray to the Creator that someday in this lifetime she will be mine, but at the same time, if she’s not meant for me, I just hope she’s truly happy. I look at her in the most respectful way. She’s a stranger to me, and I’m a stranger to her. But she’s all I really see. She’s the definition of divine. I know you don’t know me, and I don’t know you either. I just hope you see your own worth—you deserve so much better than your current situation right now. I pray that you’re healthy, happy, and safe. I always pray for you. God knows you’re my “the one.” If I ever get the chance to love her and be her partner, I will accept her with open arms and hold her completely, no matter who she is. I really want to thank her just for existing. She’s the one I want to marry. If I’m given the chance to love her, I would be a faithful and loving girlfriend, always striving and fighting to love her even more. And suddenly she’s also the reason I’ve grown closer to God. If you’re not the one for me, then wag na lang. I think Heaven knows that my heart truly sees how full of love and kindness you are. And that’s exactly why I fell for you. You’re just so perfectly my type. I hate it and love it at the same time. :( admiring you from far`;
+
+        const container = document.getElementById('portrait');
+        
+        function fillScreen() {
+            // Calculate how much text is needed to fill the screen
+            // Since font-size is 8px (very small), we need a LOT of text
+            let content = "";
+            const repeats = 3000; 
+            
+            for(let i = 0; i < repeats; i++) {
+                content += text + " ";
+            }
+            
+            container.innerHTML = content;
+        }
+        
+        // Initial fill
+        fillScreen();
+        
+        // Refill if window is resized
+        window.addEventListener('resize', fillScreen);
+    </script>
+</body>
+</html>
